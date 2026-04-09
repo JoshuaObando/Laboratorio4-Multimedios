@@ -1,0 +1,49 @@
+* {
+  margin: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  display: grid;
+  height: 100vh;
+  gap: 0;
+
+  /* PC */
+  grid-template-columns: 2fr 1fr 1fr; 
+  grid-template-rows: 2fr 1fr;        
+  grid-template-areas:
+    "A A B"
+    "C D E";
+}
+
+/* ÁREAS */
+.A { grid-area: A; }
+.B { grid-area: B; }
+.C { grid-area: C; }
+.D { grid-area: D; }
+.E { grid-area: E; }
+
+.box {
+  border: 2px solid #333;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 2rem;
+  background: #f8f8f8;
+}
+
+/* TELÉFONO */
+@media (max-width: 768px) {
+  .container {
+    grid-template-columns: 1fr 1fr;
+    grid-template-rows: auto auto auto;
+    grid-template-areas:
+      "B B"
+      "C D"
+      "E E";
+  }
+
+  .A {
+    display: none;
+  }
+}
